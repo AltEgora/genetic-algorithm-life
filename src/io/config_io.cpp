@@ -63,6 +63,7 @@ void write_grid(const std::string& path, const Grid& grid) {
         }
         output << '\n';
     }
+    output.close();
     if (!output) {
         throw std::runtime_error("failed to write configuration: " + path);
     }

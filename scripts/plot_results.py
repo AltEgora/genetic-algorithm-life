@@ -16,7 +16,16 @@ PLOTS = (
 def summarize(rows):
     summaries = []
     for series in range(10):
-        successful = [row for row in rows if int(row["series"]) == series and row["status"] == "ok"]
+        group = [row for row in rows if int(row["series"]) == series]
+        seen = set()
+        for row in group:
+            run = int(row["run"])
+            if not 1 <= run <= 10:
+                raise ValueError(f"series {series}: run {run} is outside 1..10")
+            if run in seen:
+                raise ValueError(f"series {series}: duplicate run {run}")
+            seen.add(run)
+        successful = [row for row in group if row["status"] == "ok"]
         if len(successful) != 10:
             summaries.append({"series": series, "pmut": 0.0004 * 1.5 ** series,
                               "status": "incomplete", "successful_runs": len(successful)})
