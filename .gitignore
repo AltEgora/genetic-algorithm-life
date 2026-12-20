@@ -1,4 +1,4 @@
 .DS_Store
 build/
-results/
+/results/*_sol*.txt
 __pycache__/
