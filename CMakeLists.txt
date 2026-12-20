@@ -5,7 +5,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(life_core src/sim/game_of_life.cpp)
+add_library(life_core
+    src/sim/game_of_life.cpp
+    src/ga/operators.cpp
+    src/ga/fitness.cpp
+    src/ga/genetic_algorithm.cpp
+)
 target_include_directories(life_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
 add_executable(genetic_algorithm_life src/main.cpp)
@@ -16,4 +21,8 @@ if(BUILD_TESTING)
     add_executable(life_tests tests/game_of_life_test.cpp)
     target_link_libraries(life_tests PRIVATE life_core)
     add_test(NAME life_tests COMMAND life_tests)
+
+    add_executable(ga_tests tests/genetic_algorithm_test.cpp)
+    target_link_libraries(ga_tests PRIVATE life_core)
+    add_test(NAME ga_tests COMMAND ga_tests)
 endif()
