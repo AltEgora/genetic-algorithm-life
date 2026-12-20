@@ -4,5 +4,10 @@
 
 class TerminalVisualizer {
 public:
+    TerminalVisualizer();
+    ~TerminalVisualizer();
+    TerminalVisualizer(const TerminalVisualizer&) = delete;
+    TerminalVisualizer& operator=(const TerminalVisualizer&) = delete;
+
     void draw(const Grid& grid) const;
 };
