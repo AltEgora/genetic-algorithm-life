@@ -10,6 +10,7 @@ add_library(life_core
     src/ga/operators.cpp
     src/ga/fitness.cpp
     src/ga/genetic_algorithm.cpp
+    src/io/config_io.cpp
 )
 target_include_directories(life_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
@@ -25,4 +26,8 @@ if(BUILD_TESTING)
     add_executable(ga_tests tests/genetic_algorithm_test.cpp)
     target_link_libraries(ga_tests PRIVATE life_core)
     add_test(NAME ga_tests COMMAND ga_tests)
+
+    add_executable(io_tests tests/config_io_test.cpp)
+    target_link_libraries(io_tests PRIVATE life_core)
+    add_test(NAME io_tests COMMAND io_tests)
 endif()
