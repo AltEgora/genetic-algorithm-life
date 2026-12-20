@@ -17,6 +17,9 @@ target_include_directories(life_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
 add_executable(genetic_algorithm_life src/main.cpp)
 target_link_libraries(genetic_algorithm_life PRIVATE life_core)
 
+add_executable(life_visualizer src/visualize_main.cpp src/ui/terminal_visualizer.cpp)
+target_link_libraries(life_visualizer PRIVATE life_core)
+
 include(CTest)
 if(BUILD_TESTING)
     add_executable(life_tests tests/game_of_life_test.cpp)
